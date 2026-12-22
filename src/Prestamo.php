@@ -13,7 +13,7 @@
             $this->libroId = $libroId;
             $this->socioId = $socioId;
             //Si no indica fecha, se usa la de hoy.
-            $this->fechaPrestamo = $fechaPrestamo ?? date('d-m-Y');        
+            $this->fechaPrestamo = $fechaPrestamo ?? date('Y-m-d');        
         }
 
         public function getLibroId(): int {
@@ -52,7 +52,7 @@
         // Mejora 3: un préstamos está vencido si sigue activo y la fecha de hoy es posterior a la fecha límite
         public function estaVencido(?string $hoy = null): bool {
             $hoy = $hoy ?? date('Y-m-d');
-            return $this->estaActivo() && $hoy > $this->getFechaLimite(); 
+            return $this->estaActivo() && $hoy > $this->getFechaLimite()->format('Y-m-d');
         }
         
         public function estaActivo(): bool {
@@ -63,7 +63,7 @@
             if(!$this->estaActivo()) {
                 throw new BibliotecaException("Este prestamo ya estaba devuelto");
             }
-            $this->fechaDevolucion = date('d-m-Y');
+            $this->fechaDevolucion = date('Y-m-d');
         }
 
         public function toArray():array {

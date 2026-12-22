@@ -7,9 +7,9 @@
     require_once __DIR__ . '/src/Socio.php';
     require_once __DIR__ . '/src/Prestamo.php';
     require_once __DIR__ . '/src/Repositorio.php';
-    require_once __DIR__ . 'src/Conexion.php';
-    require_once __DIR__ . 'src/RepositorioPdo.php';
-    require_once __DIR__ . 'src/RepositotiosPdo.php';
+    require_once __DIR__ . '/src/Conexion.php';
+    require_once __DIR__ . '/src/RepositorioPdo.php';
+    require_once __DIR__ . '/src/RepositoriosPdo.php';
     // require_once __DIR__ . '/src/RepositorioJson.php';
     // require_once __DIR__ . '/src/RepositoriosConcretos.php';
     require_once __DIR__ . '/src/Biblioteca.php';

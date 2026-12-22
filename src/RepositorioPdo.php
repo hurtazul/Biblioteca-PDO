@@ -59,14 +59,14 @@ use function Dom\import_simplexml;
                         $asignaciones[] = "$columna = :$columna";
                     }
                 }
-                $sql = "UPDATE ($this->tabla) SET " . implode(', ', $asignaciones) . "WHERE id = :id";
+                $sql = "UPDATE {$this->tabla} SET " . implode(', ', $asignaciones) . " WHERE id = :id";
                 $this->pdo->prepare($sql)->execute($datos);
             }
         }
 
         #[Override]
         public function eliminar(int $id): void {
-            $consulta = $this->pdo->prepare("DELETE FROM ($this->tabla) WHERE id = :id");
+            $consulta = $this->pdo->prepare("DELETE FROM {$this->tabla} WHERE id = :id");
             $consulta->execute(['id' => $id]);
 
             if ($consulta->rowCount() === 0) {
@@ -79,7 +79,7 @@ use function Dom\import_simplexml;
             $datos = $entidad->toArray();
             foreach ($datos as $columna => $valor){
                 if (is_bool($valor)) {
-                    $datos['$columna'] = $valor ? 1 : 0;
+                    $datos[$columna] = $valor ? 1 : 0;
                 }
             }
             return $datos;

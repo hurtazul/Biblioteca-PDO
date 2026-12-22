@@ -2,7 +2,7 @@
 
     class RepositorioLibrosPdo extends RepositorioPdo {
 
-        #[Override]
+     
         public function __construct(PDO $pdo) {
             parent::__construct($pdo, 'libros');
         }
@@ -24,7 +24,7 @@
                 'texto2' => "%$texto%",
             ]);
 
-            $libro = [];
+            $libros = [];
             foreach ($consulta->fetchAll() as $fila) {
                 $libros[] = $this->crearEntidad($fila);
             }
@@ -36,7 +36,7 @@
 
     class RepositorioSociosPdo extends RepositorioPdo {
 
-        #[Override]
+
         public function __construct(PDO $pdo)
         {
             return parent::__construct($pdo, 'socios');
@@ -50,9 +50,9 @@
 
     class RepositorioPrestamosPdo extends RepositorioPdo {
 
-        #[Override]
+
         public function __construct(PDO $pdo) {
-            parent::__construct($pdo, "prestamos");
+            parent::__construct($pdo, 'prestamos');
         }
 
         #[Override]
